@@ -1,0 +1,200 @@
+{
+  "name": "cursor-gooftoken-plugin",
+  "displayName": "GoofToken for Cursor",
+  "description": "Cursor 的 GoofToken 集成：账号登录、额度、模型目录、BYOK 手动引导与网页搜索（MCP）。",
+  "version": "0.1.0",
+  "publisher": "gooftoken",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparkjokerben/cursor-gooftoken-plugin.git"
+  },
+  "homepage": "https://github.com/sparkjokerben/cursor-gooftoken-plugin#readme",
+  "type": "module",
+  "main": "./dist/extension.cjs",
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=22"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "cursor",
+    "gooftoken",
+    "byok",
+    "mcp",
+    "web-search"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "files": [
+    "dist",
+    "bin",
+    "resources",
+    "skills",
+    "commands",
+    "mcp.json",
+    ".cursor-plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "gooftoken-cursor": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit --pretty false",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gooftoken",
+          "title": "GoofToken",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "gooftoken": [
+        {
+          "id": "gooftoken.panel",
+          "name": "GoofToken"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gooftoken.login",
+        "title": "登录",
+        "category": "GoofToken",
+        "icon": "$(sign-in)"
+      },
+      {
+        "command": "gooftoken.logout",
+        "title": "退出登录",
+        "category": "GoofToken"
+      },
+      {
+        "command": "gooftoken.status",
+        "title": "显示状态",
+        "category": "GoofToken"
+      },
+      {
+        "command": "gooftoken.refresh",
+        "title": "刷新",
+        "category": "GoofToken",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gooftoken.usage",
+        "title": "查看额度",
+        "category": "GoofToken"
+      },
+      {
+        "command": "gooftoken.models",
+        "title": "选择模型",
+        "category": "GoofToken",
+        "icon": "$(list-selection)"
+      },
+      {
+        "command": "gooftoken.copyModelId",
+        "title": "复制模型 ID",
+        "category": "GoofToken"
+      },
+      {
+        "command": "gooftoken.copyApiKey",
+        "title": "复制 API Key",
+        "category": "GoofToken"
+      },
+      {
+        "command": "gooftoken.copyByok",
+        "title": "复制 BYOK 配置（Base URL + Key）",
+        "category": "GoofToken",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "gooftoken.byokGuide",
+        "title": "查看 BYOK 指引",
+        "category": "GoofToken"
+      },
+      {
+        "command": "gooftoken.openCursorSettings",
+        "title": "打开 Cursor 设置",
+        "category": "GoofToken",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "gooftoken.setManualKey",
+        "title": "保存手动 API Key",
+        "category": "GoofToken"
+      },
+      {
+        "command": "gooftoken.copyMcpConfig",
+        "title": "复制 MCP 配置",
+        "category": "GoofToken"
+      },
+      {
+        "command": "gooftoken.registerMcp",
+        "title": "注册 MCP 服务器",
+        "category": "GoofToken",
+        "icon": "$(plug)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "gooftoken.refresh",
+          "when": "view == gooftoken.panel",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gooftoken.login",
+          "when": "view == gooftoken.panel",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gooftoken.models",
+          "when": "view == gooftoken.panel",
+          "group": "navigation@3"
+        },
+        {
+          "command": "gooftoken.copyByok",
+          "when": "view == gooftoken.panel",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "gooftoken.openCursorSettings",
+          "when": "view == gooftoken.panel",
+          "group": "1_actions@2"
+        },
+        {
+          "command": "gooftoken.registerMcp",
+          "when": "view == gooftoken.panel",
+          "group": "1_actions@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GoofToken",
+      "properties": {
+        "gooftokenCursor.statePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "GoofToken 状态文件路径（默认 `~/.gooftoken/cursor/state.json`，权限 0600）。扩展、CLI 与 MCP 共用该文件。"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}

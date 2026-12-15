@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gooftoken": {
+      "command": "node",
+      "args": [
+        "${CURSOR_PLUGIN_ROOT}/bin/mcp.mjs"
+      ]
+    }
+  }
+}

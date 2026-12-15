@@ -1,0 +1,30 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "cursor-gooftoken-plugin",
+  "projectType": "library",
+  "tags": ["type:ts", "scope:plugin"],
+  "targets": {
+    "build": {
+      "command": "pnpm --filter cursor-gooftoken-plugin run build",
+      "outputs": ["{projectRoot}/dist", "{projectRoot}/bin"],
+      "inputs": ["production", "tsShared"]
+    },
+    "typecheck": {
+      "command": "pnpm --filter cursor-gooftoken-plugin run typecheck"
+    },
+    "test": {
+      "command": "pnpm --filter cursor-gooftoken-plugin run test"
+    },
+    "lint": {
+      "command": "pnpm --filter cursor-gooftoken-plugin run lint"
+    },
+    "verify": {
+      "dependsOn": ["typecheck", "test", "build"]
+    }
+  },
+  "release": {
+    "version": {
+      "versionActions": "./tools/release/version-actions.cjs"
+    }
+  }
+}

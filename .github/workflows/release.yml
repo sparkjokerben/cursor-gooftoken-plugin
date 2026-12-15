@@ -1,0 +1,86 @@
+name: Release
+
+# Release cursor-gooftoken-plugin from its public mirror repository on a
+# vX.Y.Z tag pushed by the monorepo sync workflow. The package's
+# repository.url points at this repository, so npm trusted publishing (OIDC)
+# can accept the publish.
+on:
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write # GitHub Release
+  id-token: write # npm trusted publishing
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+
+      - name: Ensure npm supports trusted publishing
+        run: |
+          npm install -g npm@latest
+          npm --version
+
+      - name: Restore shared harness core
+        run: |
+          set -euo pipefail
+          if [ -d .harness-core ]; then
+            rm -rf "$GITHUB_WORKSPACE/../gooftoken-harness-core"
+            cp -R .harness-core "$GITHUB_WORKSPACE/../gooftoken-harness-core"
+          fi
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Typecheck, test, build
+        run: |
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Build VSIX
+        run: npx --yes @vscode/vsce package --no-dependencies
+
+      - name: Publish to npm
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${VERSION#v}"
+          if npm view "cursor-gooftoken-plugin@${version}" version --registry=https://registry.npmjs.org/ >/dev/null 2>&1; then
+            echo "cursor-gooftoken-plugin@${version} is already published."
+          else
+            npm publish --access public --registry=https://registry.npmjs.org/
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists."
+            exit 0
+          fi
+          vsix=$(find . -maxdepth 1 -name '*.vsix' -type f | head -n 1)
+          [ -n "$vsix" ] || { echo "::error::VSIX package not found"; exit 1; }
+          gh release create "$VERSION" \
+            --verify-tag \
+            --title "$VERSION" \
+            --notes "Release $VERSION of cursor-gooftoken-plugin. Install the attached VSIX in Cursor, or use the npm package \`cursor-gooftoken-plugin\` and the Cursor Plugin files in this repository." \
+            "$vsix"
