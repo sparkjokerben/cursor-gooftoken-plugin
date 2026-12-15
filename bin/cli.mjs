@@ -1909,7 +1909,7 @@ function listFlag(flags, name) {
 
 // src/constants.ts
 var HARNESS = "cursor";
-var PLUGIN_VERSION = "0.1.0";
+var PLUGIN_VERSION = "0.1.1";
 var MCP_SERVER_NAME = "gooftoken";
 
 // src/mcp-config.ts
