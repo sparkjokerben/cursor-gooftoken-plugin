@@ -506,7 +506,7 @@ async function runMcpServer(options) {
 
 // src/constants.ts
 var HARNESS = "cursor";
-var PLUGIN_VERSION = "0.1.1";
+var PLUGIN_VERSION = "0.1.2";
 var MCP_SERVER_NAME = "gooftoken";
 
 // ../gooftoken-harness-core/src/config.ts

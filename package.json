@@ -2,7 +2,7 @@
   "name": "cursor-gooftoken-plugin",
   "displayName": "GoofToken for Cursor",
   "description": "Cursor 的 GoofToken 集成：账号登录、额度、模型目录、BYOK 手动引导与网页搜索（MCP）。",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "gooftoken",
   "license": "Apache-2.0",
   "repository": {
