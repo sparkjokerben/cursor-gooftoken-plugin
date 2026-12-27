@@ -57,6 +57,7 @@ var USAGE_SNAPSHOT_TTL_MS = 3e4;
 var MODELS_TTL_MS = 5 * 6e4;
 
 // ../gooftoken-harness-core/src/models.ts
+var MODEL_TYPES = ["text", "image", "video", "decision", "embedding"];
 function isDict(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -92,8 +93,10 @@ async function fetchGatewayModels(gatewayBaseUrl, apiKey, options = {}) {
     seen.add(id);
     const capabilities = isDict(row.capabilities) ? row.capabilities : void 0;
     const modalities = isDict(row.modalities) ? row.modalities : void 0;
+    const rawModelType = readString(row.model_type);
     out.push({
       id,
+      modelType: MODEL_TYPES.find((modelType) => modelType === rawModelType),
       baseModel: readString(row.base_model) ?? readString(row.baseModel) ?? id,
       grade: readNumber(row.grade) ?? 0,
       gradeSuffix: readString(row.grade_suffix) ?? readString(row.gradeSuffix) ?? "",
@@ -506,7 +509,7 @@ async function runMcpServer(options) {
 
 // src/constants.ts
 var HARNESS = "cursor";
-var PLUGIN_VERSION = "0.1.2";
+var PLUGIN_VERSION = "0.1.3";
 var MCP_SERVER_NAME = "gooftoken";
 
 // ../gooftoken-harness-core/src/config.ts
