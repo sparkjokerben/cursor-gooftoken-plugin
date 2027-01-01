@@ -45,7 +45,7 @@ Cursor 的扩展来自 Open VSX，也支持侧载 VSIX：
 
 ```bash
 pnpm --filter cursor-gooftoken-plugin build
-(cd packages/cursor-gooftoken-plugin && npx @vscode/vsce package)   # 生成 cursor-gooftoken-plugin-0.1.0.vsix
+(cd packages/cursor-gooftoken-plugin && npx @vscode/vsce package)   # 生成 cursor-gooftoken-plugin-<version>.vsix
 ```
 
 在 Cursor 中执行 “Extensions: Install from VSIX...” 选择该文件，或发布到 Open VSX 后搜索安装。扩展启动后自动显示 GoofToken 侧边栏和状态栏，并尝试注册本地 MCP。

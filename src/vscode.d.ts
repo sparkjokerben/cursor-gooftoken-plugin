@@ -1,4 +1,3 @@
-/** Minimal ambient typings for the VS Code-compatible API subset used by the extension. */
 declare module 'vscode' {
   export interface Disposable {
     dispose(): unknown

@@ -1,4 +1,3 @@
-/** Tiny argv parser for the Cursor CLI; kept pure so tests do not spawn a process. */
 export interface ParsedArgs {
   command: string
   args: string[]

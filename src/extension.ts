@@ -1,4 +1,3 @@
-/** VS Code-compatible Cursor extension: account, quota, models, BYOK guidance and MCP registration. */
 import { existsSync } from 'node:fs'
 import * as vscode from 'vscode'
 

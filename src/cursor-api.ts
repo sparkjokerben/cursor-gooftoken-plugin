@@ -1,4 +1,3 @@
-/** Narrow typings for Cursor's optional extension API, reached through `(vscode as any).cursor`. */
 import type { CursorMcpRegistration } from './mcp-config.js'
 
 export interface CursorMcpApi {

@@ -1,4 +1,3 @@
-/** Cursor MCP registration parameters and `.cursor/mcp.json` snippets (never carry the API key). */
 import { MCP_SERVER_NAME } from './constants.js'
 
 export interface CursorMcpServerEntry {
@@ -20,7 +19,6 @@ export interface CursorMcpOptions {
   nodePath: string
   mcpScriptPath: string
   statePath?: string
-  /** The VS Code extension host runs inside Electron; run it as Node via ELECTRON_RUN_AS_NODE. */
   electron?: boolean
   serverName?: string
 }

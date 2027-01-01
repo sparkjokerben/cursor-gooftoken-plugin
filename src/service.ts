@@ -1,4 +1,3 @@
-/** Cursor adapter: one GoofToken service backed by the shared file state. */
 import { defaultStatePath } from '../../gooftoken-harness-core/src/config.js'
 import { GoofTokenService } from '../../gooftoken-harness-core/src/service.js'
 import type { Logger, StateStore } from '../../gooftoken-harness-core/src/types.js'
@@ -16,7 +15,6 @@ export interface CursorServiceOptions {
   logger?: Logger
 }
 
-/** Resolve the shared state file path; overridable through `GOOFTOKEN_STATE`. */
 export function cursorStatePath(override?: string): string {
   return override?.trim() || defaultStatePath(HARNESS)
 }

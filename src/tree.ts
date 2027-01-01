@@ -1,4 +1,3 @@
-/** Pure tree model for the GoofToken sidebar; the extension maps nodes to VS Code TreeItems. */
 import {
   compactStatusLine,
   formatAccount,

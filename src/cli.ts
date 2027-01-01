@@ -1,4 +1,3 @@
-/** Cursor integration CLI: account, quota, catalog, BYOK guide and MCP config. */
 import { openBrowser as openUrl, readSecretFromFile, readSecretFromStdin } from '../../gooftoken-harness-core/src/cli.js'
 import { GoofTokenError, messageOf } from '../../gooftoken-harness-core/src/errors.js'
 import {

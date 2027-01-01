@@ -1,4 +1,3 @@
-/** Cursor BYOK guidance. Cursor stores its model settings in state.vscdb, so we only guide and copy. */
 import { GOOFTOKEN_GATEWAY } from '../../gooftoken-harness-core/src/constants.js'
 
 export const BYOK_NOTES: readonly string[] = [
@@ -58,7 +57,6 @@ export function formatByokGuide(guide: ByokGuide): string {
   return lines.join('\n')
 }
 
-/** Clipboard payload for the “复制 BYOK 配置” command. Never log or print the result. */
 export function buildByokClipboardConfig(input: { gatewayBaseUrl?: string; apiKey: string }): string {
   return [
     'GoofToken BYOK（Cursor Settings → Models）',
