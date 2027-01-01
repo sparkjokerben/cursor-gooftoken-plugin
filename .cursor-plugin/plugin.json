@@ -1,11 +1,11 @@
 {
   "name": "cursor-gooftoken-plugin",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "GoofToken 账号、额度、模型目录、BYOK 引导与网页搜索（MCP）。",
   "author": {
     "name": "GoofToken"
   },
-  "homepage": "https://www.gooftoken.cloud",
+  "homepage": "https://www.gooftoken.com",
   "repository": "https://github.com/sparkjokerben/cursor-gooftoken-plugin",
   "license": "Apache-2.0",
   "keywords": [

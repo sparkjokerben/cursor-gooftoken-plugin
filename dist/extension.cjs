@@ -38,8 +38,8 @@ var import_node_fs = require("node:fs");
 var vscode = __toESM(require("vscode"), 1);
 
 // ../gooftoken-harness-core/src/constants.ts
-var GOOFTOKEN_ISSUER = "https://www.gooftoken.cloud";
-var GOOFTOKEN_GATEWAY = "https://code.gooftoken.cloud";
+var GOOFTOKEN_ISSUER = "https://www.gooftoken.com";
+var GOOFTOKEN_GATEWAY = "https://code.gooftoken.com";
 var GOOFTOKEN_SEARCH_MODEL = "gt-search";
 var GOOFTOKEN_API_KEY_NAME = "dsh-gooftoken-plugin";
 var HARNESS_CLIENT_IDS = {

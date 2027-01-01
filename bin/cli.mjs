@@ -45,8 +45,8 @@ var GOOFTOKEN_ISSUER, GOOFTOKEN_GATEWAY, GOOFTOKEN_SEARCH_MODEL, GOOFTOKEN_API_K
 var init_constants = __esm({
   "../gooftoken-harness-core/src/constants.ts"() {
     "use strict";
-    GOOFTOKEN_ISSUER = "https://www.gooftoken.cloud";
-    GOOFTOKEN_GATEWAY = "https://code.gooftoken.cloud";
+    GOOFTOKEN_ISSUER = "https://www.gooftoken.com";
+    GOOFTOKEN_GATEWAY = "https://code.gooftoken.com";
     GOOFTOKEN_SEARCH_MODEL = "gt-search";
     GOOFTOKEN_API_KEY_NAME = "dsh-gooftoken-plugin";
     HARNESS_CLIENT_IDS = {
@@ -1900,7 +1900,7 @@ function listFlag(flags, name) {
 
 // src/constants.ts
 var HARNESS = "cursor";
-var PLUGIN_VERSION = "0.1.5";
+var PLUGIN_VERSION = "0.1.6";
 var MCP_SERVER_NAME = "gooftoken";
 
 // src/mcp-config.ts

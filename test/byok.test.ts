@@ -10,7 +10,7 @@ import {
 
 describe('Cursor BYOK guide', () => {
   it('normalizes the gateway base URL to /v1', () => {
-    expect(byokBaseUrl()).toBe('https://code.gooftoken.cloud/v1')
+    expect(byokBaseUrl()).toBe('https://code.gooftoken.com/v1')
     expect(byokBaseUrl('https://gateway.test/')).toBe('https://gateway.test/v1')
     expect(byokBaseUrl('https://gateway.test/v1/')).toBe('https://gateway.test/v1')
   })
@@ -37,7 +37,7 @@ describe('Cursor BYOK guide', () => {
     expect(notes).toContain('Anthropic')
     expect(notes).toContain('state.vscdb')
     const formatted = formatByokGuide(buildByokGuide({ modelIds: ['m-1'] }))
-    expect(formatted).toContain('Base URL：https://code.gooftoken.cloud/v1')
+    expect(formatted).toContain('Base URL：https://code.gooftoken.com/v1')
     expect(formatted).toContain('m-1')
     expect(formatted).not.toContain('API Key:')
   })

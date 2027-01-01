@@ -21,8 +21,8 @@ function messageOf(value) {
 }
 
 // ../gooftoken-harness-core/src/constants.ts
-var GOOFTOKEN_ISSUER = "https://www.gooftoken.cloud";
-var GOOFTOKEN_GATEWAY = "https://code.gooftoken.cloud";
+var GOOFTOKEN_ISSUER = "https://www.gooftoken.com";
+var GOOFTOKEN_GATEWAY = "https://code.gooftoken.com";
 var GOOFTOKEN_SEARCH_MODEL = "gt-search";
 var GOOFTOKEN_API_KEY_NAME = "dsh-gooftoken-plugin";
 var HARNESS_CLIENT_IDS = {
@@ -508,7 +508,7 @@ async function runMcpServer(options) {
 
 // src/constants.ts
 var HARNESS = "cursor";
-var PLUGIN_VERSION = "0.1.5";
+var PLUGIN_VERSION = "0.1.6";
 var MCP_SERVER_NAME = "gooftoken";
 
 // ../gooftoken-harness-core/src/config.ts

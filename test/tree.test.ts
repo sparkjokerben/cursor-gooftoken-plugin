@@ -41,7 +41,7 @@ const loggedIn: StatusSnapshot = {
   loginPending: false,
   loginExpiresAt: 0,
   account: { email: 'user@example.com', name: 'Goof User', tierName: 'Pro', keySource: 'auto' },
-  credential: { source: 'auto', gatewayBaseUrl: 'https://code.gooftoken.cloud' },
+  credential: { source: 'auto', gatewayBaseUrl: 'https://code.gooftoken.com' },
   selection: { ids: ['deepseek-v4.1-pro-standard'], defaultModel: 'deepseek-v4.1-pro-standard' },
 }
 

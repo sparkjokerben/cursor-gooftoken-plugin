@@ -2,7 +2,7 @@
 
 Cursor（2026-12 更名 Grok Build，仍兼容 VS Code 扩展）的 GoofToken 集成：设备码登录、额度、模型目录、BYOK 手动引导、MCP 与网页搜索。**不提供远控**。
 
-共享逻辑来自 `packages/gooftoken-harness-core`：issuer `https://www.gooftoken.cloud`、client_id `cursor-gooftoken-plugin`、网关 `https://code.gooftoken.cloud`。默认 client_id 可用 `GOOFTOKEN_CLIENT_ID` 或 CLI `--client-id` 覆盖。
+共享逻辑来自 `packages/gooftoken-harness-core`：issuer `https://www.gooftoken.com`、client_id `cursor-gooftoken-plugin`、网关 `https://code.gooftoken.com`。默认 client_id 可用 `GOOFTOKEN_CLIENT_ID` 或 CLI `--client-id` 覆盖。
 
 ## 交付形态
 
@@ -63,7 +63,7 @@ Cursor 没有实现 VS Code LM API，扩展**不能**向 Cursor Chat 注册模�
 
 1. 打开 Cursor Settings → Models（扩展命令 `GoofToken: 打开 Cursor 设置`，或 `GoofToken: 复制 BYOK 配置`）。
 2. 在 OpenAI API Key 填入 GoofToken API Key（`GoofToken: 复制 API Key`，或 `GoofToken: 复制 BYOK 配置` 同时复制 Base URL + Key）。
-3. 开启 `Override OpenAI Base URL`，填入 `https://code.gooftoken.cloud/v1`。
+3. 开启 `Override OpenAI Base URL`，填入 `https://code.gooftoken.com/v1`。
 4. 点击 “+ Add Custom Model”，输入 GoofToken 模型目录中的**精确调用 ID**（如 `deepseek-v4-pro-standard`；`GoofToken: 复制模型 ID` / `GoofToken: 选择模型` 可多选后复制）。
 5. 保存后在本地 Chat/Agent 中选择自定义模型。
 
